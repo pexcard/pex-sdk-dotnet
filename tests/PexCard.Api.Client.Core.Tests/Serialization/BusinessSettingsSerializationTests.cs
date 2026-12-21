@@ -37,5 +37,36 @@ namespace PexCard.Api.Client.Core.Tests.Serialization
             Assert.Null(settings.ReceiptReminderEnabled);
             Assert.Null(settings.ReceiptReminderThresholdAmount);
         }
+
+        /// <summary>
+        /// Verifies that AllowCallbacks is read from the response.
+        /// </summary>
+        /// <param name="allowCallbacks">
+        /// The value sent in the response.
+        /// </param>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void BusinessSettings_DeserializesAllowCallbacks(bool allowCallbacks)
+        {
+            var json = $"{{\"UseBillPay\":true,\"AllowCallbacks\":{(allowCallbacks ? "true" : "false")}}}";
+
+            var settings = JsonConvert.DeserializeObject<BusinessSettingsModel>(json);
+
+            Assert.Equal(allowCallbacks, settings.AllowCallbacks);
+        }
+
+        /// <summary>
+        /// Verifies that AllowCallbacks defaults to false when the response does not carry it.
+        /// </summary>
+        [Fact]
+        public void BusinessSettings_DefaultsAllowCallbacksToFalse_WhenMissing()
+        {
+            const string json = "{\"UseBillPay\":true}";
+
+            var settings = JsonConvert.DeserializeObject<BusinessSettingsModel>(json);
+
+            Assert.False(settings.AllowCallbacks);
+        }
     }
 }

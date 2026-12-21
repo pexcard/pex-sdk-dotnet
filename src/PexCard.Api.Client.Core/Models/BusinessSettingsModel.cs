@@ -24,5 +24,13 @@ namespace PexCard.Api.Client.Core.Models
         public decimal? RequiredNotesThresholdAmount { get; set; }
         public bool? ReceiptReminderEnabled { get; set; }
         public decimal? ReceiptReminderThresholdAmount { get; set; }
+
+        /// <summary>
+        /// Whether callback subscriptions are allowed for the business.
+        /// </summary>
+        /// <remarks>
+        /// When false, callbacks are not delivered to any subscription of the business.
+        /// </remarks>
+        public bool AllowCallbacks { get; set; }
     }
 }
