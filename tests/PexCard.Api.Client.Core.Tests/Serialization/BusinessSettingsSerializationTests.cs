@@ -39,34 +39,23 @@ namespace PexCard.Api.Client.Core.Tests.Serialization
         }
 
         /// <summary>
-        /// Verifies that AllowCallbacks is read from the response.
+        /// Verifies that AllowCallbacks is read from the response, and is null when the response does not carry it.
         /// </summary>
-        /// <param name="allowCallbacks">
-        /// The value sent in the response.
+        /// <param name="json">
+        /// The response body.
+        /// </param>
+        /// <param name="expected">
+        /// The expected AllowCallbacks value.
         /// </param>
         [Theory]
-        [InlineData(true)]
-        [InlineData(false)]
-        public void BusinessSettings_DeserializesAllowCallbacks(bool allowCallbacks)
+        [InlineData("{\"UseBillPay\":true}", null)]
+        [InlineData("{\"UseBillPay\":true,\"AllowCallbacks\":true}", true)]
+        [InlineData("{\"UseBillPay\":true,\"AllowCallbacks\":false}", false)]
+        public void BusinessSettings_DeserializesAllowCallbacks(string json, bool? expected)
         {
-            var json = $"{{\"UseBillPay\":true,\"AllowCallbacks\":{(allowCallbacks ? "true" : "false")}}}";
-
             var settings = JsonConvert.DeserializeObject<BusinessSettingsModel>(json);
 
-            Assert.Equal(allowCallbacks, settings.AllowCallbacks);
-        }
-
-        /// <summary>
-        /// Verifies that AllowCallbacks defaults to false when the response does not carry it.
-        /// </summary>
-        [Fact]
-        public void BusinessSettings_DefaultsAllowCallbacksToFalse_WhenMissing()
-        {
-            const string json = "{\"UseBillPay\":true}";
-
-            var settings = JsonConvert.DeserializeObject<BusinessSettingsModel>(json);
-
-            Assert.False(settings.AllowCallbacks);
+            Assert.Equal(expected, settings.AllowCallbacks);
         }
     }
 }
